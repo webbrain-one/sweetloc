@@ -21,6 +21,7 @@ import com.google.android.gms.location.Geofence
 import com.google.android.gms.location.GeofencingEvent
 
 import java.util.ArrayList
+import com.google.firebase.database.FirebaseDatabase
 
 /**
  * Listener for geofence transition changes.
@@ -158,6 +159,15 @@ class GeofenceTransitionsJobIntentService : JobIntentService() {
 
         // Issue the notification
         mNotificationManager.notify(0, builder.build())
+    }
+
+    private fun sendAlertToOtherParty(otherUserId: String, details: String) {
+        FirebaseDatabase.getInstance().getReference("alerts").child(otherUserId).push().setValue(
+            mapOf(
+                "message" to details,
+                "timestamp" to System.currentTimeMillis()
+            )
+        )
     }
 
     /**
